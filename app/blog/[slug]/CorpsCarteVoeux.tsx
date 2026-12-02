@@ -402,7 +402,7 @@ export default function CorpsCarteVoeux({ post }: { post: BlogPost }) {
             <Coche>
               Restez fidèle à votre{" "}
               <a
-                href="https://agence-kinome.ch/blog/charte-graphique-pme-guide/"
+                href="https://agence-kinome.ch/blog/creer-identite-visuelle-entreprise-geneve/#charte-graphique"
                 className="underline decoration-kinome-accent underline-offset-4 hover:text-kinome-accent"
               >
                 charte graphique

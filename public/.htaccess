@@ -126,6 +126,14 @@ RewriteRule ^author/[^/]+/?$                          /a-propos/                
 RewriteRule ^wp-[a-z-]*\.php$                          -                              [G,L]
 # Ancien slug de l'article communication 360
 RewriteRule ^blog/agence-communication-360-definition/?$  /blog/communication-360-geneve/ [L,R=301]
+# Articles fusionnés le 02/12/2026 (doublons écartés par Google) : chacun vers l'article ou la page qui l'a absorbé
+RewriteRule ^blog/meilleure-agence-communication-geneve/?$  /blog/choisir-agence-communication-geneve/  [L,R=301]
+RewriteRule ^blog/rebranding-refaire-identite-marque/?$     /blog/refonte-identite-visuelle-quand-repenser-marque/  [L,R=301]
+RewriteRule ^blog/charte-graphique-pme-guide/?$             /blog/creer-identite-visuelle-entreprise-geneve/  [L,R=301]
+RewriteRule ^blog/strategie-branding-geneve/?$              /services/strategie-de-marque/  [L,R=301]
+# 404 relevées par Search Console (02/12/2026)
+RewriteRule ^press-kit/?$                                   /dossier-presse/  [L,R=301]
+RewriteRule ^en/agence-communication-haute-savoie/?$        /agence-communication-haute-savoie/  [L,R=301]
 # Page anglaise du dossier de presse
 RewriteRule ^en/dossier-presse/?$                     /en/press-kit/                 [L,R=301]
 # Articles sans version anglaise : /en/blog/<slug>/ n'existe pas -> article FR

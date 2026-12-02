@@ -259,8 +259,8 @@ const BLOG_LINKS = [
     label: "Créer une identité visuelle d'entreprise : le guide complet",
   },
   {
-    href: "/blog/charte-graphique-pme-guide/",
-    label: "La charte graphique d'entreprise expliquée",
+    href: "/blog/refonte-identite-visuelle-quand-repenser-marque/",
+    label: "Refonte d'identité visuelle : 6 signaux et budget",
   },
   {
     href: "/blog/etude-de-cas-logo-tampon-audition/",

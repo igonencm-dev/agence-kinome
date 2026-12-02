@@ -233,6 +233,14 @@ const FAQ = [
     a: "Le cadrage stratégique seul fait l'objet d'un devis après le premier échange, car son périmètre dépend du nombre d'entretiens et d'ateliers nécessaires. Intégré à un branding complet avec l'identité visuelle, l'ensemble se situe généralement entre 8 000 et 25 000 CHF à Genève.",
   },
   {
+    q: "Quelle différence entre stratégie de marque et identité visuelle ?",
+    a: "La stratégie de marque définit ce que vous représentez : positionnement, valeurs, promesse et messages. L'identité visuelle traduit cela en logo, couleurs et typographie. La stratégie vient en premier : un beau logo posé sur un positionnement flou ne raconte rien.",
+  },
+  {
+    q: "Qu'est-ce qu'une plateforme de marque ?",
+    a: "C'est le document qui synthétise votre stratégie : raison d'être, vision, mission, valeurs, positionnement, personnalité, promesse, cibles et messages clés. Il sert de boussole à toutes vos décisions de communication et garantit la cohérence dans le temps, quelle que soit la personne aux commandes.",
+  },
+  {
     q: "Qui doit participer aux ateliers de positionnement ?",
     a: "Les personnes qui décident et celles qui parlent aux clients. En pratique : la direction, et une ou deux personnes du terrain (commercial, service client). Un groupe de trois à six participants fonctionne bien. Au-delà, l'atelier perd en profondeur.",
   },
@@ -252,12 +260,8 @@ const BLOG_LINKS = [
     label: "Les meilleures agences de branding en Suisse romande",
   },
   {
-    href: "/blog/strategie-branding-geneve/",
-    label: "Stratégie de marque à Genève : le guide du branding pour PME",
-  },
-  {
-    href: "/blog/rebranding-refaire-identite-marque/",
-    label: "Rebranding : quand et comment refaire sa marque",
+    href: "/blog/refonte-identite-visuelle-quand-repenser-marque/",
+    label: "Refonte d'identité ou rebranding : jusqu'où aller",
   },
   {
     href: "/blog/creer-identite-visuelle-entreprise-geneve/",

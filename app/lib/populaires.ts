@@ -21,7 +21,6 @@ export const POPULARITE_INITIALE: string[] = [
   "seo-ou-google-ads",
   "choisir-agence-communication-geneve",
   "referencement-local-google-maps-geneve",
-  "meilleure-agence-communication-geneve",
 ];
 
 export function trierParPopulariteInitiale<T extends { slug: string; date: string }>(

@@ -265,8 +265,8 @@ const BLOG_LINKS = [
     label: "Carte de vœux d'entreprise : le guide pour bien la préparer",
   },
   {
-    href: "/blog/strategie-branding-geneve/",
-    label: "Stratégie de marque : le guide du branding pour PME",
+    href: "/blog/strategie-editoriale-b2b-geneve/",
+    label: "Stratégie éditoriale B2B à Genève : méthode et calendrier",
   },
   {
     href: "/blog/tarifs-agence-communication-geneve/",
