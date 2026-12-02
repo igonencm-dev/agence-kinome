@@ -16,9 +16,7 @@ export const POPULARITE_INITIALE: string[] = [
   "seo-referencement-naturel-geneve",
   "prix-referencement-seo-suisse",
   "prix-site-internet-suisse-2026",
-  "agence-communication-suisse-romande",
   "carte-de-voeux-entreprise",
-  "seo-ou-google-ads",
   "choisir-agence-communication-geneve",
   "referencement-local-google-maps-geneve",
 ];

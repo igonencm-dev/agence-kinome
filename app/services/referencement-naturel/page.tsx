@@ -282,10 +282,6 @@ const BLOG_LINKS = [
     href: "/blog/referencement-local-google-maps-geneve/",
     label: "Référencement local : entrer dans le top 3 de Google Maps",
   },
-  {
-    href: "/blog/erreurs-refonte-site-web/",
-    label: "Refonte de site : 6 erreurs qui font perdre son référencement",
-  },
 ];
 
 /* --------------------------------- Styles --------------------------------- */

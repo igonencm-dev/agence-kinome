@@ -131,6 +131,11 @@ RewriteRule ^blog/meilleure-agence-communication-geneve/?$  /blog/choisir-agence
 RewriteRule ^blog/rebranding-refaire-identite-marque/?$     /blog/refonte-identite-visuelle-quand-repenser-marque/  [L,R=301]
 RewriteRule ^blog/charte-graphique-pme-guide/?$             /blog/creer-identite-visuelle-entreprise-geneve/  [L,R=301]
 RewriteRule ^blog/strategie-branding-geneve/?$              /services/strategie-de-marque/  [L,R=301]
+RewriteRule ^blog/erreurs-refonte-site-web/?$               /blog/a-qui-confier-refonte-site-internet-geneve/  [L,R=301]
+RewriteRule ^blog/site-vitrine-vs-ecommerce/?$              /blog/creation-site-internet-geneve-guide/  [L,R=301]
+RewriteRule ^blog/wordpress-webflow-sur-mesure-comparatif/?$ /blog/creation-site-internet-geneve-guide/  [L,R=301]
+RewriteRule ^blog/agence-communication-suisse-romande/?$    /blog/choisir-agence-communication-geneve/  [L,R=301]
+RewriteRule ^blog/seo-ou-google-ads/?$                      /blog/seo-referencement-naturel-geneve/  [L,R=301]
 # 404 relevées par Search Console (02/12/2026)
 RewriteRule ^press-kit/?$                                   /dossier-presse/  [L,R=301]
 RewriteRule ^en/agence-communication-haute-savoie/?$        /agence-communication-haute-savoie/  [L,R=301]

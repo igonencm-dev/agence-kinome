@@ -280,8 +280,8 @@ const BLOG_LINKS = [
     label: "Vendre en ligne en Suisse : la checklist 2026",
   },
   {
-    href: "/blog/erreurs-refonte-site-web/",
-    label: "Refonte de site : 6 erreurs à éviter sans perdre son SEO",
+    href: "/blog/meilleures-agences-web-geneve-lausanne/",
+    label: "Meilleures agences web à Genève et Lausanne (2026)",
   },
   {
     href: "/blog/creer-site-ecommerce-suisse/",
