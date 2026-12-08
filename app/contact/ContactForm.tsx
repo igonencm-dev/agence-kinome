@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { getLocaleFromPath, t } from "../lib/i18n";
 import { contexteSuivi, formulaireEnvoye } from "../lib/suivi";
+import { estSpam } from "../lib/spam";
 
 type Etat = "idle" | "envoi" | "succes" | "erreur";
 
@@ -74,7 +75,10 @@ export default function ContactForm() {
       } | null;
 
       if (res.ok && json?.ok) {
-        formulaireEnvoye("contact");
+        // Spam (filtre identique au serveur) : même écran de succès, aucune conversion comptée
+        if (!estSpam(payload.email, [payload.prenom, payload.nom, payload.email, payload.societe, payload.besoin, payload.message, payload.origine])) {
+          formulaireEnvoye("contact");
+        }
         setEtat("succes");
         form.reset();
         setBesoin("");

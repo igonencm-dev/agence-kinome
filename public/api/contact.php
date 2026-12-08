@@ -118,6 +118,71 @@ if ($errors) {
     exit;
 }
 
+// --- Filtre anti-spam (08/12/2026) -----------------------------------------
+// Spammeur quotidien commun aux sites de Mathias : e-mail sur un sous-domaine
+// de .my.id, message terminé par un lien vers un domaine en .online au chemin
+// /fr/mkt/<site>. Règle identique sur tous les sites : e-mail en « .my.id »,
+// OU lien dont l'hôte finit par « .online », OU « /mkt/ » dans une URL.
+// Le visiteur reçoit la même réponse qu'une vraie demande, AUCUN e-mail ne
+// part, et la demande est rangée au statut « spam » du CRM (jamais en lead).
+function kn_contact_est_spam(string $email, array $champs): bool
+{
+    if (str_ends_with(strtolower($email), '.my.id')) {
+        return true;
+    }
+    foreach ($champs as $texte) {
+        if (!is_string($texte) || $texte === '') {
+            continue;
+        }
+        // « /mkt/ » dans une URL (avec ou sans https://)
+        if (preg_match('~(?:https?://|[a-z0-9-]\.[a-z]{2,})[^\s<>"\']*/mkt/~iu', $texte)) {
+            return true;
+        }
+        // Liens explicites : https://hote… ou www.hote…
+        if (preg_match_all('~(?:https?://|www\.)([^\s/?#<>"\']+)~iu', $texte, $m)) {
+            foreach ($m[1] as $hote) {
+                $hote = strtolower($hote);
+                $hote = substr($hote, (int) strrpos('@' . $hote, '@'));   // retire un éventuel « user@ »
+                $hote = rtrim(preg_replace('~:\d*$~', '', $hote), '.,;:!)]}');
+                if (str_ends_with($hote, '.online')) {
+                    return true;
+                }
+            }
+        }
+        // Lien sans schéma : domaine.online/chemin
+        if (preg_match('~(?<![@\w.-])(?:[a-z0-9-]+\.)+online(?::\d+)?/~iu', $texte)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+if (kn_contact_est_spam($email, [$prenom, $nom, $email, $societe, $besoin, $message, $data['origine'] ?? null])) {
+    // Enregistrement au statut spam (best-effort, aucune notification)
+    try {
+        require_once __DIR__ . '/_lib.php';
+        kn_enregistrer_lead([
+            'formulaire' => 'contact',
+            'statut'     => 'spam',
+            'nom'        => trim($prenom . ' ' . $nom),
+            'email'      => $email,
+            'entreprise' => $societe,
+            'projet'     => $besoin,
+            'message'    => $message,
+            'origine'    => $data['origine'] ?? null,
+            'ref'        => $data['ref'] ?? null,
+            'utm'        => $data['utm'] ?? null,
+            'chemin'     => $data['chemin'] ?? null,
+        ]);
+    } catch (Throwable $e) {
+        // rien : la réponse reste celle d'une demande réussie
+    }
+    $hits[] = $now;
+    @file_put_contents($rateFile, json_encode($hits));
+    echo json_encode(['ok' => true]);
+    exit;
+}
+
 // Échappe les champs pour insertion en HTML
 $h = fn(string $s): string => htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
 $nl2br_safe = fn(string $s): string => nl2br($h($s));

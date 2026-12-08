@@ -562,10 +562,12 @@ function kn_enregistrer_lead(array $entree): ?int
     }
 
     $formulaire = kn_texte($entree['formulaire'] ?? null, 30) ?? 'contact';
+    // Filtre anti-spam de contact.php (08/12/2026) : rangé au statut spam, jamais en lead
+    $spam = ($entree['statut'] ?? null) === 'spam';
     $db->prepare(
         'INSERT INTO leads (date, formulaire, nom, email, telephone, entreprise, projet, message, site, origine_declaree,
-            canal, source, premier_canal, premiere_source, premiere_visite, nb_visites, session, visiteur, contexte)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+            canal, source, premier_canal, premiere_source, premiere_visite, nb_visites, session, visiteur, contexte, statut, notes)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     )->execute([
         $maintenant,
         $formulaire,
@@ -586,10 +588,12 @@ function kn_enregistrer_lead(array $entree): ?int
         $session,
         $visiteur,
         $chemin ? json_encode(['page' => $chemin], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
+        $spam ? 'spam' : 'nouveau',
+        $spam ? 'Classé spam automatiquement par le filtre du formulaire (e-mail .my.id, lien .online ou /mkt/). Aucun e-mail envoyé.' : null,
     ]);
     $id = (int) $db->lastInsertId();
 
-    if ($session) {
+    if ($session && !$spam) {
         // La visite peut ne pas encore exister côté serveur (demande envoyée avant
         // le premier envoi groupé du suivi) : on la crée, t.php la complétera.
         $db->prepare('INSERT INTO sessions (id, visiteur, debut, fin, canal, source, atterrissage, lead_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)

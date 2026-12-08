@@ -14,6 +14,7 @@
  */
 
 import { useEffect, useRef, useState } from "react";
+import { estSpam } from "../lib/spam";
 
 type Etat = "idle" | "envoi" | "succes" | "erreur";
 
@@ -119,20 +120,23 @@ export default function CcifsLeadForm() {
         setConsent(false);
 
         // Event de conversion GA4 (no-op si GA non chargé / pas de consentement).
-        try {
-          window.gtag?.("event", "generate_lead", {
-            method: "ccifs_landing",
-            campaign: utm.utm_campaign || "ccifs2026",
-            currency: "CHF",
-            value: 0,
-          });
-          window.dataLayer?.push({
-            event: "generate_lead",
-            lead_source: "ccifs_landing",
-            campaign: utm.utm_campaign || "ccifs2026",
-          });
-        } catch {
-          /* no-op */
+        // Spam (filtre identique au serveur) : même écran de succès, aucune conversion.
+        if (!estSpam(payload.email, [payload.prenom, payload.nom, payload.email, payload.societe, payload.besoin, payload.message])) {
+          try {
+            window.gtag?.("event", "generate_lead", {
+              method: "ccifs_landing",
+              campaign: utm.utm_campaign || "ccifs2026",
+              currency: "CHF",
+              value: 0,
+            });
+            window.dataLayer?.push({
+              event: "generate_lead",
+              lead_source: "ccifs_landing",
+              campaign: utm.utm_campaign || "ccifs2026",
+            });
+          } catch {
+            /* no-op */
+          }
         }
       } else {
         setEtat("erreur");
