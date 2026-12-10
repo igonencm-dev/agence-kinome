@@ -221,7 +221,7 @@ const PORTFOLIO = [
 const FAQ = [
   {
     q: "Combien de temps prend la création d'une identité visuelle ?",
-    a: "Une identité visuelle complète se livre généralement en 4 à 6 semaines, cadrage compris. Ce délai peut varier selon le nombre de supports à maquetter et si le logo doit être créé en parallèle. Un logo seul, sans charte, se livre en 2 à 3 semaines.",
+    a: "Une identité visuelle complète se livre généralement en 4 à 6 semaines, cadrage compris. Ce délai peut varier selon le nombre de supports à maquetter et si le logo doit être créé en parallèle. Un logo seul, sans charte, se livre en 3 à 5 semaines.",
   },
   {
     q: "Combien coûte une identité visuelle à Genève ?",
