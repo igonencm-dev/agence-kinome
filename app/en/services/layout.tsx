@@ -27,7 +27,7 @@ const faqServicesEn = [
   {
     question: "How long does it take to create a complete visual identity?",
     answer:
-      "A complete project (logo, brand guidelines and first applications) usually takes 4 to 8 weeks depending on scope. That includes discovery, first creative routes, iterations and final delivery with usage guidelines. A logo alone takes 3 to 5 weeks.",
+      "A complete project (logo, brand guidelines and first applications) usually takes 4 to 8 weeks depending on scope. That includes discovery, first creative routes, iterations and final delivery with usage guidelines. A logo alone can be delivered in 2 to 3 weeks.",
   },
   {
     question: "Do you only work with companies based in Geneva?",

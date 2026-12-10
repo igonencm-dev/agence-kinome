@@ -31,7 +31,7 @@ import {
 export const metadata = buildMetadata({
   title: "Création de logo à Genève",
   description:
-    "Création de logo à Genève : 3 à 5 concepts, livraison en 3 à 5 semaines, pack complet et brandbook. À partir de 1 500 CHF. Diagnostic de 30 minutes offert.",
+    "Création de logo à Genève : 3 à 5 concepts, livraison en 2 à 3 semaines, pack complet et brandbook. À partir de 1 500 CHF. Diagnostic de 30 minutes offert.",
   path: "/services/creation-logo/",
   keywords: [
     "création de logo Genève",
@@ -46,7 +46,7 @@ export const metadata = buildMetadata({
 
 const CHIFFRES = [
   { valeur: "3 à 5", label: "Concepts proposés" },
-  { valeur: "3 à 5", label: "Semaines de livraison" },
+  { valeur: "2 à 3", label: "Semaines de livraison" },
   { valeur: "20 à 40", label: "Pages de brandbook" },
   { valeur: "100%", label: "Sur-mesure, zéro template" },
 ];
@@ -232,7 +232,7 @@ const PORTFOLIO = [
 const FAQ = [
   {
     q: "Combien de temps prend la création d'un logo ?",
-    a: "Une création de logo seule se livre généralement en 3 à 5 semaines, cadrage compris. Si le projet inclut une identité visuelle complète avec charte graphique, comptez plutôt 4 à 6 semaines selon le périmètre. Votre réactivité sur les validations influence directement le planning.",
+    a: "Une création de logo seule se livre généralement en 2 à 3 semaines, cadrage compris. Si le projet inclut une identité visuelle complète avec charte graphique, comptez plutôt 4 à 6 semaines selon le périmètre. Votre réactivité sur les validations influence directement le planning.",
   },
   {
     q: "Combien coûte la création d'un logo à Genève ?",

@@ -138,7 +138,7 @@ const faqServices = [
   {
     question: "Combien de temps faut-il pour créer une identité visuelle complète ?",
     answer:
-      "Un projet d'identité visuelle complet (logo + charte graphique + premières déclinaisons) prend en général de 4 à 8 semaines selon le périmètre. Le délai inclut la phase de cadrage, les premières propositions, les itérations et la livraison finale avec le manuel d'usage. Une création de logo seule se livre en 3 à 5 semaines.",
+      "Un projet d'identité visuelle complet (logo + charte graphique + premières déclinaisons) prend en général de 4 à 8 semaines selon le périmètre. Le délai inclut la phase de cadrage, les premières propositions, les itérations et la livraison finale avec le manuel d'usage. Une création de logo seule peut être livrée en 2 à 3 semaines.",
   },
   {
     question: "Travaillez-vous uniquement avec des entreprises basées à Genève ?",
@@ -481,7 +481,7 @@ export default function ServicesPage() {
             },
             {
               q: "Combien de temps faut-il pour créer une identité visuelle complète ?",
-              a: "Un projet d'identité visuelle complet (logo + charte + premières déclinaisons) prend en général 4 à 8 semaines selon le périmètre. Ce délai inclut le cadrage, les premières propositions, les itérations et la livraison finale avec le manuel d'usage. Une création de logo seule se livre en 3 à 5 semaines.",
+              a: "Un projet d'identité visuelle complet (logo + charte + premières déclinaisons) prend en général 4 à 8 semaines selon le périmètre. Ce délai inclut le cadrage, les premières propositions, les itérations et la livraison finale avec le manuel d'usage. Une création de logo seule peut être livrée en 2 à 3 semaines.",
             },
             {
               q: "Travaillez-vous uniquement avec des entreprises basées à Genève ?",

@@ -3,8 +3,8 @@
  * - /agents/kinome.json (app/agents/kinome.json/route.ts), lu par le serveur MCP public
  *   (public/api/mcp-agents.php) et par les outils WebMCP (components/OutilsAgents.tsx) ;
  * - le catalogue des prix du JSON-LD de l'accueil (lib/seo.ts, catalogueJsonLd).
- * Prix : grille 2026 (public/documents/grille-tarifs-kinome-2026.pdf), CHF hors TVA.
- * Toute hausse de la grille se reporte ici.
+ * Prix et délais : ceux des pages service (/services/...), CHF hors TVA. Ils font foi :
+ * la grille PDF (public/documents/grille-tarifs-kinome-2026.pdf) les reprend, jamais l'inverse.
  */
 const SITE = "https://agence-kinome.ch";
 
@@ -20,21 +20,20 @@ export type Prestation = {
 };
 
 export const PRESTATIONS: Prestation[] = [
-  { nom: "Création de logo", url: `${SITE}/services/creation-logo/`, delai: "3 à 5 semaines", min: 1500, max: 5000 },
-  { nom: "Identité visuelle complète", url: `${SITE}/services/identite-visuelle/`, delai: "6 à 10 semaines", min: 4000, max: 15000 },
-  { nom: "Refonte d'identité", url: `${SITE}/services/identite-visuelle/`, delai: "4 à 10 semaines", min: 3000, max: 15000 },
-  { nom: "Branding global", url: `${SITE}/services/strategie-de-marque/`, delai: "8 à 14 semaines", min: 8000, max: 25000 },
-  { nom: "Stratégie de communication", url: `${SITE}/services/strategie-de-marque/`, delai: "selon périmètre", min: 8000, max: 30000 },
-  { nom: "Landing page", url: `${SITE}/services/site-internet/`, delai: "2 à 4 semaines", min: 1500, max: 4500 },
-  { nom: "Site vitrine (5 à 8 pages)", url: `${SITE}/services/site-internet/`, delai: "6 à 8 semaines", min: 3000, max: 8000 },
-  { nom: "Site vitrine premium (10 à 20 pages)", url: `${SITE}/services/site-internet/`, delai: "8 à 14 semaines", min: 8000, max: 18000 },
-  { nom: "Boutique en ligne standard", url: `${SITE}/services/site-internet/`, delai: "4 à 8 semaines", min: 8000, max: 18000 },
-  { nom: "E-commerce avancé", url: `${SITE}/services/site-internet/`, delai: "8 à 14 semaines", min: 18000, max: 35000 },
-  { nom: "Rafraîchissement d'un site existant", url: `${SITE}/services/site-internet/`, delai: "3 à 5 semaines", min: 3000, max: 5000 },
-  { nom: "Audit SEO", url: `${SITE}/services/referencement-naturel/`, delai: "1 à 3 semaines", min: 800, max: 3000 },
-  { nom: "Accompagnement SEO mensuel", url: `${SITE}/services/referencement-naturel/`, delai: "engagement de 6 mois conseillé", min: 800, max: 2500, parMois: true },
+  { nom: "Création de logo (3 à 5 concepts, pack logo et brandbook)", url: `${SITE}/services/creation-logo/`, delai: "2 à 3 semaines, cadrage compris", min: 1500, max: 5000 },
+  { nom: "Identité visuelle complète", url: `${SITE}/services/identite-visuelle/`, delai: "4 à 6 semaines, cadrage compris", min: 4000, max: 15000 },
+  { nom: "Refonte d'identité", url: `${SITE}/services/identite-visuelle/`, delai: "selon ce qui est gardé", min: 3000, max: 15000 },
+  { nom: "Stratégie de marque (cadrage)", url: `${SITE}/services/strategie-de-marque/`, delai: "3 à 5 semaines", texte: "sur devis" },
+  { nom: "Branding complet (stratégie et identité visuelle)", url: `${SITE}/services/strategie-de-marque/`, delai: "selon le périmètre", min: 8000, max: 25000 },
+  { nom: "Branding 360° (stratégie, identité et site internet)", url: `${SITE}/services/strategie-de-marque/`, delai: "selon le périmètre", min: 15000 },
+  { nom: "Landing page", url: `${SITE}/services/site-internet/`, delai: "selon le périmètre", min: 1500, max: 4500 },
+  { nom: "Site vitrine", url: `${SITE}/services/site-internet/`, delai: "6 à 10 semaines, cadrage compris", min: 3000, max: 12000 },
+  { nom: "Boutique en ligne", url: `${SITE}/services/site-internet/`, delai: "selon le catalogue et les intégrations", min: 8000, max: 30000 },
+  { nom: "Refonte d'un site existant", url: `${SITE}/services/site-internet/`, delai: "selon le périmètre", min: 3000 },
+  { nom: "Audit SEO", url: `${SITE}/services/referencement-naturel/`, delai: "selon la taille du site", min: 800, max: 3000 },
+  { nom: "Accompagnement SEO mensuel", url: `${SITE}/services/referencement-naturel/`, delai: "positions durables en 3 à 6 mois", min: 800, max: 2500, parMois: true },
   { nom: "Réseaux sociaux", url: `${SITE}/services/reseaux-sociaux/`, delai: "mensuel", min: 1500, parMois: true },
-  { nom: "Carte de vœux d'entreprise", url: `${SITE}/blog/prix-carte-de-voeux-entreprise/`, delai: "octobre à novembre", texte: "quelques centaines de CHF" },
+  { nom: "Carte de vœux d'entreprise", url: `${SITE}/blog/prix-carte-de-voeux-entreprise/`, delai: "sur devis", texte: "quelques centaines de CHF" },
 ];
 
 const fr = (n: number) => n.toLocaleString("fr-CH").replace(/[’']/g, " ");
@@ -81,7 +80,7 @@ export const CONTACT = {
 export function tarifs() {
   return {
     source: `${SITE}/documents/grille-tarifs-kinome-2026.pdf`,
-    mise_a_jour: "2026-10-01",
+    mise_a_jour: "2026-12-10",
     conditions:
       "Fourchettes indicatives en francs suisses, hors TVA. Chaque projet reçoit un devis au forfait après un premier échange de 30 minutes, offert.",
     prestations: PRESTATIONS.map((p) => ({ nom: p.nom, fourchette: fourchette(p), url: p.url, delai: p.delai })),

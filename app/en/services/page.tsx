@@ -288,7 +288,7 @@ export default function ServicesEN() {
                 </span>
               </summary>
               <p className="mt-4 font-body text-[1rem] leading-[1.7] text-kinome-grey">
-                A complete project (logo, brand guidelines and first applications) usually takes 4 to 8 weeks depending on scope. That includes discovery, first creative routes, iterations and final delivery with usage guidelines. A logo alone takes 3 to 5 weeks.
+                A complete project (logo, brand guidelines and first applications) usually takes 4 to 8 weeks depending on scope. That includes discovery, first creative routes, iterations and final delivery with usage guidelines. A logo alone can be delivered in 2 to 3 weeks.
               </p>
             </details>
             <details
