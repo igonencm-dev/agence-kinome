@@ -118,46 +118,21 @@ if ($errors) {
     exit;
 }
 
-// --- Filtre anti-spam (08/12/2026) -----------------------------------------
-// Spammeur quotidien commun aux sites de Mathias : e-mail sur un sous-domaine
-// de .my.id, message terminé par un lien vers un domaine en .online au chemin
-// /fr/mkt/<site>. Règle identique sur tous les sites : e-mail en « .my.id »,
-// OU lien dont l'hôte finit par « .online », OU « /mkt/ » dans une URL.
-// Le visiteur reçoit la même réponse qu'une vraie demande, AUCUN e-mail ne
-// part, et la demande est rangée au statut « spam » du CRM (jamais en lead).
-function kn_contact_est_spam(string $email, array $champs): bool
-{
-    if (str_ends_with(strtolower($email), '.my.id')) {
-        return true;
-    }
-    foreach ($champs as $texte) {
-        if (!is_string($texte) || $texte === '') {
-            continue;
-        }
-        // « /mkt/ » dans une URL (avec ou sans https://)
-        if (preg_match('~(?:https?://|[a-z0-9-]\.[a-z]{2,})[^\s<>"\']*/mkt/~iu', $texte)) {
-            return true;
-        }
-        // Liens explicites : https://hote… ou www.hote…
-        if (preg_match_all('~(?:https?://|www\.)([^\s/?#<>"\']+)~iu', $texte, $m)) {
-            foreach ($m[1] as $hote) {
-                $hote = strtolower($hote);
-                $hote = substr($hote, (int) strrpos('@' . $hote, '@'));   // retire un éventuel « user@ »
-                $hote = rtrim(preg_replace('~:\d*$~', '', $hote), '.,;:!)]}');
-                if (str_ends_with($hote, '.online')) {
-                    return true;
-                }
-            }
-        }
-        // Lien sans schéma : domaine.online/chemin
-        if (preg_match('~(?<![@\w.-])(?:[a-z0-9-]+\.)+online(?::\d+)?/~iu', $texte)) {
-            return true;
-        }
-    }
-    return false;
+// --- Filtre anti-spam (08/12/2026, élargi le 27/12/2026) --------------------
+// Règles dans _spam.php. Pendant une vague d'envois, tout message contenant un
+// lien est aussi rangé en spam et la confirmation automatique est suspendue.
+require_once __DIR__ . '/_spam.php';
+
+$champsControle = [$prenom, $nom, $societe, $besoin, $message, $data['origine'] ?? null];
+$vague = false;
+try {
+    require_once __DIR__ . '/_lib.php';
+    $vague = kn_contact_vague(kn_db());
+} catch (Throwable $e) {
+    // base indisponible : les autres règles s'appliquent quand même
 }
 
-if (kn_contact_est_spam($email, [$prenom, $nom, $email, $societe, $besoin, $message, $data['origine'] ?? null])) {
+if (kn_contact_est_spam($email, $champsControle) || ($vague && kn_contact_a_un_lien($champsControle))) {
     // Enregistrement au statut spam (best-effort, aucune notification)
     try {
         require_once __DIR__ . '/_lib.php';
@@ -299,6 +274,9 @@ $internalText = "Nouveau message via le formulaire de contact\n"
 
 /* ============================================================
  * MAIL 2 — Confirmation HTML au visiteur
+ * Ne JAMAIS y recopier un champ saisi (nom, message…) : l'adresse n'est pas
+ * vérifiée, un robot s'en servait pour envoyer ses liens à des inconnus
+ * depuis notre adresse (vague du 26/12/2026).
  * ============================================================ */
 $confirmSubject = 'Votre message est bien arrivé — Agence Kinome';
 
@@ -317,7 +295,7 @@ $confirmHtml = <<<HTML
           <tr>
             <td style="background:{$brand['dark']};padding:48px 40px;text-align:center;">
               <div style="color:#ffffff;font-size:13px;letter-spacing:3px;text-transform:uppercase;opacity:0.7;">Agence Kinome</div>
-              <h1 style="margin:16px 0 0;color:#ffffff;font-size:32px;font-weight:400;line-height:1.2;">Merci, {$h($prenom)} 👋</h1>
+              <h1 style="margin:16px 0 0;color:#ffffff;font-size:32px;font-weight:400;line-height:1.2;">Merci 👋</h1>
               <p style="margin:12px 0 0;color:#ffffff;font-size:15px;opacity:0.85;">Votre message est bien arrivé.</p>
             </td>
           </tr>
@@ -331,10 +309,6 @@ $confirmHtml = <<<HTML
                 Mathias ou Tanguy reviendra vers vous sous <strong>24 à 48 heures ouvrées</strong>
                 pour échanger autour de votre projet et organiser un premier appel si vous le souhaitez.
               </p>
-              <div style="margin:32px 0;padding:24px;background:{$brand['cream']};border-radius:12px;border-left:4px solid {$brand['accent']};">
-                <div style="font-size:12px;color:{$brand['grey']};text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Récapitulatif de votre demande</div>
-                <div style="font-size:14px;line-height:1.6;color:{$brand['black']};">{$nl2br_safe($message)}</div>
-              </div>
               <p style="margin:0 0 8px;font-size:15px;color:{$brand['black']};">
                 En attendant, n'hésitez pas à découvrir nos derniers projets&nbsp;:
               </p>
@@ -372,7 +346,7 @@ $confirmHtml = <<<HTML
 </html>
 HTML;
 
-$confirmText = "Bonjour {$prenom},\n\n"
+$confirmText = "Bonjour,\n\n"
     . "Merci pour votre message — il nous est bien parvenu.\n\n"
     . "Mathias ou Tanguy reviendra vers vous sous 24 à 48h ouvrées pour échanger "
     . "autour de votre projet.\n\n"
@@ -434,7 +408,10 @@ if (!$internalOk) {
 }
 
 // 2) Confirmation au visiteur (best-effort, on ne bloque pas la réponse si elle rate)
-sendMail($config, $email, $fullName, $confirmSubject, $confirmHtml, $confirmText);
+//    Suspendue pendant une vague d'envois : les adresses saisies sont celles de tiers.
+if (!$vague) {
+    sendMail($config, $email, '', $confirmSubject, $confirmHtml, $confirmText);
+}
 
 // 3) Enregistrement dans le tableau de bord /admin/ (best-effort : l'email est
 //    déjà parti, une erreur de base ne doit jamais changer la réponse)
