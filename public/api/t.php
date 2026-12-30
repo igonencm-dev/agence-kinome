@@ -14,6 +14,12 @@ if (kn_est_robot($ua)) {
     kn_json(['ok' => true]);
 }
 
+// Réseaux du robot de spam du formulaire (30/12/2026) : visites non comptées
+require __DIR__ . '/_reseaux.php';
+if (kn_reseau_bloque((string) ($_SERVER['REMOTE_ADDR'] ?? ''))) {
+    kn_json(['ok' => true]);
+}
+
 $entree = kn_entree(24576);
 $meta = is_array($entree['s'] ?? null) ? $entree['s'] : [];
 $evenements = is_array($entree['e'] ?? null) ? array_slice($entree['e'], 0, 60) : [];

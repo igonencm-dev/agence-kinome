@@ -77,7 +77,7 @@ function kn_contact_est_spam(string $email, array $champs): bool
     return false;
 }
 
-/** Un lien, dans n'importe quel champ (sert seulement pendant une vague d'envois). */
+/** Un lien, dans n'importe quel champ (pendant une vague d'envois : mention « À vérifier », jamais spam). */
 function kn_contact_a_un_lien(array $champs): bool
 {
     foreach ($champs as $texte) {

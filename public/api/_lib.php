@@ -589,7 +589,7 @@ function kn_enregistrer_lead(array $entree): ?int
         $visiteur,
         $chemin ? json_encode(['page' => $chemin], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
         $spam ? 'spam' : 'nouveau',
-        $spam ? 'Classé spam automatiquement par le filtre du formulaire. Aucun e-mail envoyé.' : null,
+        $spam ? 'Classé spam automatiquement par le filtre du formulaire. Aucun e-mail envoyé.' : kn_texte($entree['notes'] ?? null, 500),
     ]);
     $id = (int) $db->lastInsertId();
 

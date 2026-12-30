@@ -66,6 +66,21 @@ if (!empty($data['website'])) {
     exit;
 }
 
+// --- Réseaux du robot de spam (30/12/2026) ----------------------------------
+// Refus explicite, et non un faux succès : une vraie personne passant par un VPN
+// hébergé sur ces réseaux doit savoir que son message n'est pas parti.
+require_once __DIR__ . '/_reseaux.php';
+if (kn_reseau_bloque((string) ($_SERVER['REMOTE_ADDR'] ?? ''))) {
+    http_response_code(403);
+    echo json_encode([
+        'ok' => false,
+        'error' => str_starts_with((string) (is_string($data['chemin'] ?? null) ? $data['chemin'] : ''), '/en/')
+            ? 'Your message could not be sent from this network (VPN or server). Please write to us at contact@agence-kinome.ch.'
+            : "L'envoi n'est pas possible depuis ce réseau (VPN ou serveur). Écrivez-nous à contact@agence-kinome.ch.",
+    ]);
+    exit;
+}
+
 // --- Rate limit basique par IP (fichier temporaire) -----------------------
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
 $rateFile = sys_get_temp_dir() . '/kinome_rl_' . md5($ip);
@@ -119,8 +134,9 @@ if ($errors) {
 }
 
 // --- Filtre anti-spam (08/12/2026, élargi le 27/12/2026) --------------------
-// Règles dans _spam.php. Pendant une vague d'envois, tout message contenant un
-// lien est aussi rangé en spam et la confirmation automatique est suspendue.
+// Règles dans _spam.php. Pendant une vague d'envois, un message contenant un lien
+// n'est PAS rangé en spam (un vrai client peut donner l'adresse de son site) : il
+// arrive avec la mention « À vérifier », et la confirmation automatique est suspendue.
 require_once __DIR__ . '/_spam.php';
 
 $champsControle = [$prenom, $nom, $societe, $besoin, $message, $data['origine'] ?? null];
@@ -132,7 +148,9 @@ try {
     // base indisponible : les autres règles s'appliquent quand même
 }
 
-if (kn_contact_est_spam($email, $champsControle) || ($vague && kn_contact_a_un_lien($champsControle))) {
+$aVerifier = $vague && kn_contact_a_un_lien($champsControle);
+
+if (kn_contact_est_spam($email, $champsControle)) {
     // Enregistrement au statut spam (best-effort, aucune notification)
     try {
         require_once __DIR__ . '/_lib.php';
@@ -179,7 +197,7 @@ $brand = [
  * MAIL 1 — Notification interne (vers contact@agence-kinome.ch)
  * ============================================================ */
 $internalSubject = sprintf(
-    '[Site] Nouveau message de %s — %s',
+    ($aVerifier ? '[À vérifier] ' : '') . '[Site] Nouveau message de %s — %s',
     $fullName,
     $societe
 );
@@ -424,6 +442,7 @@ try {
         'entreprise' => $societe,
         'projet'     => $besoin,
         'message'    => $message,
+        'notes'      => $aVerifier ? 'À vérifier : message avec un lien, reçu pendant une vague de spam.' : null,
         'origine'    => $data['origine'] ?? null,
         's'          => $data['s'] ?? null,
         'v'          => $data['v'] ?? null,
